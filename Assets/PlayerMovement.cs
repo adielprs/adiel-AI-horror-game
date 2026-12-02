@@ -2,15 +2,21 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Vector2 moveDirection;
+
+    public void SetMoveDirection(Vector2 direction)
     {
-        
+        moveDirection = direction;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        Vector3 movement = new Vector3(
+            moveDirection.x,
+            0f,
+            moveDirection.y
+        );
+
+        transform.Translate(movement * 5f * Time.deltaTime);
     }
 }
